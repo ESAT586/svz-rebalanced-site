@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samurai vs Zombies Defense — Rebalanced Edition (PC, Android &amp; iOS)</title>
+  <meta name="description" content="Official fan-made Rebalanced Edition of Samurai vs Zombies Defense for Android, Windows PC, and iOS. Featuring Terasu: Rise of the Blood Moon, Taiho Gate Siege Cannon, SVZ2 units, and 112-entry Codex." />
+  <meta property="og:title" content="Samurai vs Zombies Defense — Rebalanced Edition" />
+  <meta property="og:description" content="Download v5.1 for Android APK, Windows x64 PC & iOS. Custom Phase 2 Boss Terasu, Taiho Siege Cannon, SVZ2 Heroes & Units." />
+  <meta property="og:image" content="https://esat586.github.io/svz-rebalanced-site/assets/img/hero-blood-moon.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-crest">
+          <img src="assets/icons/heroes/hero_samurai.webp" alt="SVZ Rebalanced Emblem" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SVZ REBALANCED</span>
+          <span class="brand-sub" data-i18n="brand_sub">BLOOD MOON PORTAL</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="#showcase" data-i18n="nav_showcase">Terasu &amp; Taihō</a>
+        <a href="#codex" data-i18n="nav_codex">Unit Codex</a>
+        <a href="#install" data-i18n="nav_install">Install Guide</a>
+        <a href="#changelog" data-i18n="nav_changelog">Changelog</a>
+        <a href="#community" data-i18n="nav_community">Community</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="version-pill" id="navVersionPill">
+          <span class="pulse-dot"></span>
+          <span id="navVersionText">v5.1 LIVE</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="tr">TR</button>
+        </div>
+        <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO + SMART DOWNLOAD ================= -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/img/hero-blood-moon.webp" id="heroBannerImg" alt="Terasu: Rise of the Blood Moon Key Art" />
+    </div>
+    <canvas id="emberCanvas"></canvas>
+
+    <div class="container hero-content">
+      <div>
+        <div class="hero-eyebrow">
+          <span>⚔️</span>
+          <span data-i18n="hero_eyebrow">FREE FAN PRESERVATION &amp; CUSTOM MOD • ANDROID • PC • iOS</span>
+        </div>
+        <h1>
+          SAMURAI VS ZOMBIES DEFENSE
+          <span class="accent">REBALANCED EDITION</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          The classic Sengoku lane-defense legend — reborn for modern Android, native Windows x64 PC, and iOS. Conquer the custom 6-Ring Deity Phase 2 Boss <strong>Terasu: Rise of the Blood Moon</strong>, deploy the community-designed <strong>Taihō Gate Siege Cannon</strong>, and command integrated <strong>SVZ2 Heroes, Units &amp; Charms</strong>.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#download" class="btn btn-primary" id="heroPrimaryBtn">
+            <span>⬇</span>
+            <span data-i18n="hero_cta_dl">Download Latest v5.1</span>
+          </a>
+          <a href="#codex" class="btn btn-gold">
+            <span>📜</span>
+            <span data-i18n="hero_cta_codex">Explore 111-Entry Codex</span>
+          </a>
+          <a href="https://github.com/ESAT586/SVZ1-4.0-Rebalanced-Edition" target="_blank" rel="noopener" class="btn btn-ghost">
+            <span>GitHub ↗</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-chip">
+            <div class="stat-val" id="statDownloads">540+</div>
+            <div class="stat-label" data-i18n="stat_downloads">Total Downloads</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-val" id="statCodexCount">111</div>
+            <div class="stat-label" data-i18n="stat_codex">Units, Bosses &amp; Skills</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-val">3</div>
+            <div class="stat-label" data-i18n="stat_platforms">Android • PC • iOS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Auto-Live Download Center -->
+      <aside class="download-panel" id="download">
+        <div class="dl-panel-head">
+          <div class="dl-panel-title" id="dlPanelTitle">DIRECT DOWNLOADS • v5.1</div>
+          <span class="dl-sync-badge" id="dlSyncBadge">● GitHub CDN Live</span>
+        </div>
+
+        <div class="dl-cards" id="dlCards">
+          <!-- Populated & hydrated dynamically by app.js from GitHub Releases API -->
+        </div>
+
+        <div class="dl-panel-foot">
+          <span data-i18n="dl_footer_note">100% Free • No Ads • Direct GitHub Releases CDN</span>
+          <a href="#install" data-i18n="dl_footer_help">Need install help? →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= SIGNATURE SHOWCASE ================= -->
+  <section class="section" id="showcase">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="show_kicker">CUSTOM BOSSES &amp; SIEGE ARSENAL</div>
+          <h2 class="section-title" data-i18n="show_title">Built Beyond the Original Classic</h2>
+          <p class="section-sub" data-i18n="show_sub">
+            Custom Blender 3D models, scripted Unity 2017 C# mechanics, custom SFX, and real community-driven features — verified live in-engine.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <!-- TERASU BLOOD MOON CARD -->
+        <article class="feature-card blood-moon">
+          <div class="feature-body">
+            <div class="feature-top">
+              <div>
+                <div class="feature-badge-row">
+                  <span class="badge badge-crimson" data-i18n="terasu_b1">PHASE 2 DEITY BOSS</span>
+                  <span class="badge badge-gold" data-i18n="terasu_b2">UNITY VERIFIED</span>
+                  <span class="badge">4,362 TRIS • 20 PARTS</span>
+                </div>
+                <div class="feature-title-wrap">
+                  <img class="feature-icon-thumb" src="assets/icons/zombie/enemy_shogun.webp" alt="Terasu Blood Moon Icon" />
+                  <h3 class="feature-title">TERASU: RISE OF THE BLOOD MOON</h3>
+                </div>
+              </div>
+            </div>
+
+            <p style="color:#d6d0e0; max-width:920px;" data-i18n="terasu_desc">
+              Defeating the classic Zombie Shogun no longer ends the fight. A scripted <strong>6.7-second Blood Moon Eclipse</strong> intercepts victory, shatters his rotting shell on the bridge, and resurrects him as a floating <strong>6-Ring Obsidian &amp; Bronze Deity Emperor</strong> armed with backline spear impalement, a vortex gravity pull, and a detonating Blood Shadow Clone.
+            </p>
+
+            <div class="phase-grid">
+              <div class="phase-box">
+                <div class="phase-num" data-i18n="p1_tag">STAGE 1 • 0.0s – 1.2s</div>
+                <h4 data-i18n="p1_title">Fatal Defeat Interception</h4>
+                <p data-i18n="p1_desc">Phase 1 Zombie Shogun collapses on the daylight bridge — his katana vanishes as BloodMoonTerasuController blocks premature victory.</p>
+              </div>
+              <div class="phase-box">
+                <div class="phase-num" data-i18n="p2_tag">STAGE 2 • 1.2s – 5.8s</div>
+                <h4 data-i18n="p2_title">Crimson Eclipse &amp; 12 Bolts</h4>
+                <p data-i18n="p2_desc">Sky turns crimson eclipse. Terasu levitates inside an expanding Blood Moon sphere bombarded by 12 lightning bolts, AoE pulses, and a 4.8s apocalyptic roar.</p>
+              </div>
+              <div class="phase-box">
+                <div class="phase-num" data-i18n="p3_tag">STAGE 3 • PHASE 2 COMBAT</div>
+                <h4 data-i18n="p3_title">6-Ring Halo, Vortex &amp; Clone</h4>
+                <p data-i18n="p3_desc">Charges 6 halo orbs (1/6 → 6/6), hurls his spear into your backline, pulls troops with a 240f Left-Hand Vortex, and detonates a spinning Blood Shadow Clone on recall.</p>
+              </div>
+            </div>
+
+            <div class="gallery-strip">
+              <div class="gallery-shot" data-lightbox="assets/img/gallery/terasu_live.webp" data-caption="In-Engine Unity Capture — Terasu: Rise of the Blood Moon (6-Ring Deity Form)">
+                <img src="assets/img/gallery/terasu_live.webp" alt="Terasu in Unity Play Mode" loading="lazy" />
+                <div class="gallery-cap">
+                  <span data-i18n="cap_terasu1">In-Engine: Terasu Blood Moon Ascension</span>
+                  <span>🔍</span>
+                </div>
+              </div>
+              <div class="gallery-shot" data-lightbox="assets/img/gallery/terasu_combat.webp" data-caption="In-Engine Combat — Backline Spear, Vortex Vacuum &amp; Shadow Clone">
+                <img src="assets/img/gallery/terasu_combat.webp" alt="Terasu Combat Showcase" loading="lazy" />
+                <div class="gallery-cap">
+                  <span data-i18n="cap_terasu2">In-Engine: Live Combat &amp; 6-Ring Halo</span>
+                  <span>🔍</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TAIHO SIEGE CANNON CARD -->
+        <article class="feature-card">
+          <img class="taiho-hero-banner" src="assets/img/showcase-taiho.webp" alt="Taiho Gate Defense Siege Cannon Key Art" data-lightbox="assets/img/showcase-taiho.webp" data-caption="Taihō (大砲) Gate Defense Siege Cannon — Key Art" loading="lazy" />
+          <div class="feature-body">
+            <div class="feature-top">
+              <div>
+                <div class="feature-badge-row">
+                  <span class="badge badge-gold" data-i18n="taiho_b1">COMMUNITY IDEA BY LIU WOODS [SIN]</span>
+                  <span class="badge badge-green" data-i18n="taiho_b2">UNLOCKS AT WAVE 20</span>
+                  <span class="badge" data-i18n="taiho_b3">LV 1 – LV 5 UPGRADES</span>
+                </div>
+                <div class="feature-title-wrap">
+                  <img class="feature-icon-thumb" src="assets/icons/heroes/upgrade_taiho.webp" alt="Taiho Cannon Upgrade Icon" />
+                  <h3 class="feature-title">TAIHŌ (大砲) GATE SIEGE CANNON</h3>
+                </div>
+              </div>
+            </div>
+
+            <p style="color:#d6d0e0; max-width:920px;" data-i18n="taiho_desc">
+              Inspired by Discord community member <strong>Liu Woods [SIN]</strong>: Sengoku-era heavy artillery stationed behind the Sacred Torii Gate alongside Village Archers &amp; the Warding Bell. Automatically targets the densest undead clusters &amp; bosses, fires arcing explosive shells with screen shake, splash damage, and heavy knockback.
+            </p>
+
+            <div class="table-wrap">
+              <table class="svz-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_lv">Level</th>
+                    <th data-i18n="th_cost">Upgrade Cost</th>
+                    <th data-i18n="th_guns">Cannons</th>
+                    <th data-i18n="th_dmg">AoE Damage</th>
+                    <th data-i18n="th_rad">Blast Radius</th>
+                    <th data-i18n="th_rng">Range</th>
+                    <th data-i18n="th_rel">Reload</th>
+                    <th data-i18n="th_kb">Knockback</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono-val">Lv 1</td><td class="mono-val">20,000 Coins</td><td class="mono-val">1</td><td class="mono-val">500</td><td class="mono-val">220</td><td class="mono-val">2,400</td><td class="mono-val">20.0s</td><td class="mono-val">45</td></tr>
+                  <tr><td class="mono-val">Lv 2</td><td class="mono-val">35,000 Coins</td><td class="mono-val">1</td><td class="mono-val">750</td><td class="mono-val">240</td><td class="mono-val">2,600</td><td class="mono-val">18.5s</td><td class="mono-val">55</td></tr>
+                  <tr><td class="mono-val">Lv 3</td><td class="mono-val">55,000 Coins</td><td class="mono-val">1</td><td class="mono-val">1,050</td><td class="mono-val">260</td><td class="mono-val">2,800</td><td class="mono-val">17.0s</td><td class="mono-val">65</td></tr>
+                  <tr><td class="mono-val" style="color:var(--gold-soft)">Lv 4</td><td class="mono-val" style="color:var(--cyan)">45 Gems</td><td class="mono-val" style="color:var(--gold-soft)">2 Dual</td><td class="mono-val">1,350</td><td class="mono-val">280</td><td class="mono-val">3,000</td><td class="mono-val">16.0s</td><td class="mono-val">75</td></tr>
+                  <tr><td class="mono-val" style="color:var(--crimson-bright)">Lv 5 MAX</td><td class="mono-val" style="color:var(--cyan)">75 Gems</td><td class="mono-val" style="color:var(--crimson-bright)">2 Dual</td><td class="mono-val" style="color:var(--crimson-bright)">1,750</td><td class="mono-val">310</td><td class="mono-val">3,200</td><td class="mono-val">15.0s</td><td class="mono-val">90</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="gallery-strip">
+              <div class="gallery-shot" data-lightbox="assets/img/gallery/taiho_deployed.webp" data-caption="In-Engine Unity Capture — Taihō Cannons Deployed Behind the Torii Gate">
+                <img src="assets/img/gallery/taiho_deployed.webp" alt="Taiho Deployed In-Game" loading="lazy" />
+                <div class="gallery-cap">
+                  <span data-i18n="cap_taiho1">In-Engine: Dual Taihō Battery at the Gate</span>
+                  <span>🔍</span>
+                </div>
+              </div>
+              <div class="gallery-shot" data-lightbox="assets/img/gallery/taiho_blast.webp" data-caption="In-Engine Unity Capture — Explosive Taihō Shell Detonation &amp; Knockback">
+                <img src="assets/img/gallery/taiho_blast.webp" alt="Taiho Explosive Blast In-Game" loading="lazy" />
+                <div class="gallery-cap">
+                  <span data-i18n="cap_taiho2">In-Engine: Cannonball Impact &amp; AoE Blast</span>
+                  <span>🔍</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE UNIT CODEX ================= -->
+  <section class="section section-alt" id="codex">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="codex_kicker">INTERACTIVE ENCYCLOPEDIA</div>
+          <h2 class="section-title" data-i18n="codex_title">Unit, Boss &amp; SVZ2 Arsenal Codex</h2>
+          <p class="section-sub" data-i18n="codex_sub">
+            Browse all 112 authentic game icons directly from our studio archive — click any card to inspect full tactical intel and high-res 3D busts.
+          </p>
+        </div>
+      </div>
+
+      <div class="codex-toolbar">
+        <div class="codex-tabs" id="codexTabs"></div>
+
+        <div class="codex-controls">
+          <div class="search-box">
+            <span class="search-icon">🔎</span>
+            <input type="search" id="codexSearch" placeholder="Search Nobunaga, Shogun, Oni, Lightning..." data-i18n-placeholder="codex_search_ph" />
+          </div>
+          <div class="tag-filters" id="codexTagFilters"></div>
+        </div>
+      </div>
+
+      <div class="codex-grid" id="codexGrid"></div>
+      <div class="codex-empty hidden" id="codexEmpty" data-i18n="codex_empty">No matching units or abilities found. Try clearing your search filter.</div>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL GUIDE & FAQ ================= -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="inst_kicker">ZERO-FRICTION SETUP</div>
+          <h2 class="section-title" data-i18n="inst_title">How to Install &amp; Troubleshooting</h2>
+          <p class="section-sub" data-i18n="inst_sub">
+            No emulator required for PC, and universal 32/64-bit support for Android 5.0 through Android 16.
+          </p>
+        </div>
+      </div>
+
+      <div class="install-layout">
+        <div class="install-box">
+          <div class="platform-tabs" id="installTabs">
+            <button class="tab-btn active" data-platform="android">🤖 Android APK</button>
+            <button class="tab-btn" data-platform="windows">🪟 Windows x64 PC</button>
+            <button class="tab-btn" data-platform="ios">🍎 iOS (Xcode / IPA)</button>
+          </div>
+          <ol class="step-list" id="installSteps"></ol>
+        </div>
+
+        <div class="faq-box">
+          <h3 style="font-family:var(--font-display); color:var(--gold-soft); margin-bottom:10px;" data-i18n="faq_heading">Frequently Asked Questions</h3>
+          <div id="faqList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIVE CHANGELOG & ROADMAP ================= -->
+  <section class="section section-alt" id="changelog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="chg_kicker">ACTIVE DEVELOPMENT</div>
+          <h2 class="section-title" data-i18n="chg_title">Live Release History &amp; Roadmap</h2>
+          <p class="section-sub" data-i18n="chg_sub">
+            Automatically synced with GitHub Releases. Every version stays archived so you can compare updates or grab older builds anytime.
+          </p>
+        </div>
+      </div>
+
+      <div class="changelog-layout">
+        <div class="release-list" id="releaseList"></div>
+
+        <aside class="roadmap-card">
+          <span class="badge badge-gold" data-i18n="road_badge">UPCOMING UPDATES</span>
+          <h3 style="font-family:var(--font-display); margin-top:10px; font-size:1.3rem;" data-i18n="road_title">Mod Roadmap</h3>
+          <ul class="roadmap-list">
+            <li class="roadmap-item done">
+              <h4 data-i18n="rm1_t">✅ v5.0 – v5.1 Universal Milestone</h4>
+              <p data-i18n="rm1_d">SVZ2 units &amp; icons imported, Android v1+v2+v3 signing fixed, unified Android + PC + iOS pipeline.</p>
+            </li>
+            <li class="roadmap-item soon">
+              <h4 data-i18n="rm2_t">🔥 v5.2 iOS IPA &amp; Terasu / Taihō Release</h4>
+              <p data-i18n="rm2_d">Direct iPhone IPA build workflow + public rollout of Phase 2 Terasu Boss &amp; Taihō Siege Cannon.</p>
+            </li>
+            <li class="roadmap-item">
+              <h4 data-i18n="rm3_t">⚔️ +30 New Samurai Campaign Waves</h4>
+              <p data-i18n="rm3_d">Endgame wave expansion pushing defense strategy beyond Wave 50 with elite Yokai formations.</p>
+            </li>
+            <li class="roadmap-item">
+              <h4 data-i18n="rm4_t">🧟 +20 New Zombies Rising Waves</h4>
+              <p data-i18n="rm4_d">Expanded undead campaign featuring new playable zombie bosses and custom samurai defenders.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMMUNITY & FEEDBACK FORM ================= -->
+  <section class="section" id="community">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" data-i18n="com_kicker">SHAPE THE NEXT UPDATE</div>
+          <h2 class="section-title" data-i18n="com_title">Report a Bug or Pitch a Custom Unit</h2>
+          <p class="section-sub" data-i18n="com_sub">
+            Great community ideas actually get built in Unity and added to the game — with your name credited in the Hall of Fame!
+          </p>
+        </div>
+      </div>
+
+      <div class="community-layout">
+        <!-- Netlify Forms compatible static HTML form + GitHub Issues smart fallback -->
+        <div class="form-card">
+          <h3 style="font-family:var(--font-display); color:var(--gold-soft);" data-i18n="form_title">Submit Feedback / Idea</h3>
+          <form name="svz-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="feedbackForm">
+            <input type="hidden" name="form-name" value="svz-feedback" />
+            <input type="hidden" name="subject" value="SVZ Rebalanced Feedback (%{submissionId})" />
+            <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fbName" data-i18n="lbl_name">Your Name / Tag</label>
+                <input id="fbName" name="player_name" type="text" required placeholder="e.g. RoninPlayer99" data-i18n-placeholder="name_ph" />
+              </div>
+              <div class="field">
+                <label for="fbType" data-i18n="lbl_type">Submission Type</label>
+                <select id="fbType" name="type">
+                  <option value="Unit / Boss Idea" data-i18n="opt_idea">Unit / Boss Idea</option>
+                  <option value="Bug Report" data-i18n="opt_bug">Bug Report</option>
+                  <option value="Balance Suggestion" data-i18n="opt_bal">Balance Suggestion</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fbPlatform" data-i18n="lbl_platform">Platform</label>
+                <select id="fbPlatform" name="platform">
+                  <option value="Android APK">Android APK</option>
+                  <option value="Windows x64 PC">Windows x64 PC</option>
+                  <option value="iOS">iOS</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fbVersion" data-i18n="lbl_version">Game Version</label>
+                <input id="fbVersion" name="version" type="text" value="v5.1" />
+              </div>
+              <div class="field full">
+                <label for="fbMsg" data-i18n="lbl_msg">Details (Bug steps or Unit stats/idea)</label>
+                <textarea id="fbMsg" name="message" required placeholder="Describe the bug or pitch your dream Samurai/Zombie unit..." data-i18n-placeholder="msg_ph"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="btn_submit">Send Submission</button>
+              <button type="button" class="btn btn-ghost" id="btnGithubIssue" data-i18n="btn_gh_issue">Open on GitHub Issues ↗</button>
+            </div>
+            <div class="form-status hidden" id="formStatus"></div>
+          </form>
+        </div>
+
+        <aside class="hall-card">
+          <span class="badge badge-gold" data-i18n="hall_badge">COMMUNITY HALL OF FAME</span>
+          <h3 style="font-family:var(--font-display); margin-top:10px; font-size:1.3rem;" data-i18n="hall_title">Featured Contributors</h3>
+
+          <div class="hall-list">
+            <div class="hall-item">
+              <img src="assets/icons/heroes/upgrade_taiho.webp" alt="Taiho Cannon" />
+              <div>
+                <strong>Liu Woods [SIN]</strong>
+                <div style="font-size:0.82rem; color:var(--text-muted);" data-i18n="hall_liu">
+                  Designed the Taihō (大砲) Gate Defense Siege Cannon concept — built into Unity with custom 3D model, SFX &amp; Lv 1–5 upgrades.
+                </div>
+              </div>
+            </div>
+            <div class="hall-item">
+              <img src="assets/icons/samurai/ally_nobanoga.webp" alt="Community Playtesters" />
+              <div>
+                <strong>RisenFromDarkness &amp; SVZ Testers</strong>
+                <div style="font-size:0.82rem; color:var(--text-muted);" data-i18n="hall_testers">
+                  Early YouTube &amp; GitHub playtesters who reported unit glitches, sushi healing bugs, and wave pacing feedback.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-top:22px; font-size:0.86rem; color:var(--gold-soft); text-transform:uppercase; letter-spacing:0.08em;" data-i18n="com_links">Official Links &amp; Community</h4>
+          <div class="social-grid">
+            <a class="social-btn" href="https://github.com/ESAT586/SVZ1-4.0-Rebalanced-Edition" target="_blank" rel="noopener">
+              <span>💻</span><span>GitHub Releases</span>
+            </a>
+            <a class="social-btn" href="https://github.com/ESAT586/SVZ1-4.0-Rebalanced-Edition/issues" target="_blank" rel="noopener">
+              <span>🐞</span><span>Bug Tracker</span>
+            </a>
+            <a class="social-btn" href="https://www.reddit.com/r/SVZDefense/" target="_blank" rel="noopener">
+              <span>🔥</span><span>r/SVZDefense</span>
+            </a>
+            <a class="social-btn" href="#download">
+              <span>⬇️</span><span data-i18n="link_latest">Latest v5.1 Build</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer" data-i18n="footer_disclaimer">
+        <strong>Samurai vs Zombies Defense: Rebalanced Edition</strong> is an unofficial, 100% free, non-commercial fan preservation &amp; modding project by <strong>ESAT586</strong>. Not affiliated with, endorsed by, or sponsored by Glu Mobile or Electronic Arts. All original character trademarks belong to their respective owners.
+      </div>
+      <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--gold-soft);">
+        SVZ REBALANCED • OPEN-SOURCE RELEASES
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CODEX UNIT DETAIL MODAL ================= -->
+  <div class="modal-backdrop hidden" id="unitModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="unitModalClose" aria-label="Close">✕</button>
+      <div class="modal-grid">
+        <div class="modal-visual">
+          <img id="modalImg" src="" alt="" />
+          <span class="badge badge-gold" id="modalImgBadge">3D MODEL BUST</span>
+        </div>
+        <div class="modal-info">
+          <h3 id="modalName"></h3>
+          <div class="modal-role" id="modalRole"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-tags" id="modalTags"></div>
+          <div class="modal-nav">
+            <button class="btn btn-ghost" id="modalPrev" data-i18n="btn_prev" style="padding:8px 14px; font-size:0.82rem;">← Prev</button>
+            <button class="btn btn-ghost" id="modalNext" data-i18n="btn_next" style="padding:8px 14px; font-size:0.82rem;">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="lightboxClose" aria-label="Close Lightbox">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
