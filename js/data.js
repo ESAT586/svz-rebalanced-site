@@ -1573,22 +1573,6 @@ window.SVZ_CODEX = [
     "bust": null
   },
   {
-    "id": "Ability_TheChosenOne",
-    "category": "abilities",
-    "nameEn": "The Chosen One",
-    "nameTr": "The Chosen One",
-    "roleEn": "Active Skill",
-    "roleTr": "Aktif Yetenek",
-    "descEn": "High-impact battlefield ability integrated from the SVZ2 arsenal for Rebalanced Edition.",
-    "descTr": "SVZ2 cephaneliğinden Rebalanced Edition'a uyarlanan yüksek etkili savaş alanı yeteneği.",
-    "tags": [
-      "SVZ2",
-      "Skill"
-    ],
-    "icon": "assets/icons/abilities/Ability_TheChosenOne.webp",
-    "bust": null
-  },
-  {
     "id": "Ability_Thunderstrike",
     "category": "abilities",
     "nameEn": "Thunderstrike",
